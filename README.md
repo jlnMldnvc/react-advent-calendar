@@ -1,16 +1,25 @@
-# React + Vite
+Add initial project setup with React, Vite, ESLint, and basic styling
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ 
 
-Currently, two official plugins are available:
+Create .gitignore to exclude logs, build artifacts, and editor files
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Add README.md with project description and plugin information
 
-## React Compiler
+Initialize ESLint configuration for React with recommended settings
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Set up index.html with basic structure and root div for React
 
-## Expanding the ESLint configuration
+Create package.json with dependencies for React, Vite, and ESLint
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Add favicon.svg for the project icon
+
+Implement App.css for styling the application layout and components
+
+Develop App.jsx for the main application logic and calendar functionality
+
+Create index.css for global styles and theming
+
+Set up main.jsx as the entry point for the React application
+
+Configure Vite with React plugin for development and build processes
