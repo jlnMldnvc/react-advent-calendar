@@ -1,7 +1,5 @@
 Add initial project setup with React, Vite, ESLint, and basic styling
 
- 
-
 Create .gitignore to exclude logs, build artifacts, and editor files
 
 Add README.md with project description and plugin information
