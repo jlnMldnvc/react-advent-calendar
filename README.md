@@ -47,7 +47,7 @@ advent-calendar/
 ├── src/
 │   ├── App.jsx
 │   ├── App.css
-│   ├── main.jsx
+│   └── main.jsx
 ├── server/
 │   ├── server.js
 │   ├── package.json
