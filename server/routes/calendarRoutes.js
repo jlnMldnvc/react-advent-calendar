@@ -51,7 +51,8 @@ router.post("/:fieldNumber/open", async (req, res) => {
     }
 
     try {
-        const openedFields = await readOpenedFields();    /*[{ fieldNumber:...,  award:"...",  openedAt:"..." },...]*/
+        const openedFields = await readOpenedFields();    // read existing array of objects
+      
         if (openedFields.some(field =>
             field.fieldNumber === fieldNumber)) {
             return res.status(400).json({
@@ -62,15 +63,15 @@ router.post("/:fieldNumber/open", async (req, res) => {
         const randomIndex = Math.floor(Math.random() * awards.length);
         const chosenAward = awards[randomIndex];
 
-        openedFields.push({
+        openedFields.push({ // add new object in array
             fieldNumber,
             award: chosenAward,
             openedAt: new Date().toISOString()
-        });    /*[{ fieldNumber:...,  award:"...",  openedAt:"..." },...]*/
+        }); 
 
-        await saveOpenedFields(openedFields);
+        await saveOpenedFields(openedFields);   // rewrite existing JSON text
 
-        res.json({
+        res.json({  // array of objects --> JSON text
             success: true,
             fieldNumber,
             award: chosenAward
