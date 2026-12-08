@@ -20,8 +20,11 @@ The React application does not choose awards. Awards are selected and returned b
 - Server-side award selection
 - Server-side protection against reopening a field
 - JSON file used for storing opened fields
+- Loading state while a field is being opened
+- Saved fields reloaded after browser refresh
+- API calls separated from React components
+- Server routes and JSON storage separated into modules
 - Error messages for invalid or unavailable fields
-- Loading calendar state after React refresh
 
 ## Technologies
 
@@ -45,12 +48,18 @@ The React application does not choose awards. Awards are selected and returned b
 ```text
 advent-calendar/
 ├── src/
+│   ├── api/
+│   │   └── calendar.js
 │   ├── App.jsx
 │   ├── App.css
 │   └── main.jsx
 ├── server/
 │   ├── server.js
 │   ├── package.json
+│   ├── routes/
+│   │   └── calendarRoutes.js
+│   ├── storage/
+│   │   └── calendarStore.js
 │   └── data/
 │       └── calendar.json
 ├── public/
@@ -78,6 +87,7 @@ Install backend dependencies:
 ```bash
 cd server
 npm install
+cd ..
 ```
 
 ## Running the project
@@ -86,7 +96,7 @@ Start the backend server:
 
 ```bash
 cd server
-node server.js
+npm run dev
 ```
 
 The server will run at:
@@ -98,7 +108,6 @@ http://localhost:3000
 Start the React application in another terminal:
 
 ```bash
-cd advent-calendar
 npm run dev
 ```
 
@@ -124,6 +133,26 @@ Response:
   "message": "Server is running"
 }
 ```
+### Load opened calendar fields
+
+```http
+GET /api/calendar/opened
+```
+
+Response:
+
+```json
+{
+  "success": true,
+  "fields": [
+    {
+      "fieldNumber": 5,
+      "award": "Chocolate",
+      "openedAt": "2026-12-01T10:00:00.000Z"
+    }
+  ]
+}
+```
 
 ### Open a calendar field
 
@@ -142,7 +171,7 @@ Successful response:
 ```json
 {
   "success": true,
-  "fieldNumber": 1,
+  "fieldNumber": 5,
   "award": "Chocolate"
 }
 ```
@@ -177,8 +206,6 @@ JSON file storage is suitable for this small exercise and learning project. For 
 
 ## Possible improvements
 
-- Add a loading state for field clicks.
-- Reload saved fields after browser refresh.
 - Add user registration and login.
 - Save openings by user.
 - Replace JSON storage with SQLite or PostgreSQL.
