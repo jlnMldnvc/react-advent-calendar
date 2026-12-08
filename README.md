@@ -48,11 +48,11 @@ advent-calendar/
 │   ├── App.jsx
 │   ├── App.css
 │   ├── main.jsx
-│   └── server/
-│       ├── server.js
-│       ├── package.json
-│       └── data/
-│           └── calendar.json
+├── server/
+│   ├── server.js
+│   ├── package.json
+│   └── data/
+│       └── calendar.json
 ├── public/
 ├── package.json
 └── README.md
